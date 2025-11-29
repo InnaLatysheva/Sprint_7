@@ -54,6 +54,17 @@ public class CreateCourierTest {
         check.checkCreateUnSuccessfully(createResponse);
     }
 
+    @Test
+    @DisplayName("create courier without Login")
+    @Description("negative test")
+    public void createCourierWithoutLogin() {
+        courier = Courier.random();
+        Courier courierWithoutLogin = Courier.from(courier);
+        courierWithoutLogin.setLogin(null);
+
+        ValidatableResponse createResponse = courierProperties.createCourier(courierWithoutLogin);
+        check.checkCreateUnSuccessfully(createResponse);
+    }
 
     @After
     @DisplayName("delete courier after test")

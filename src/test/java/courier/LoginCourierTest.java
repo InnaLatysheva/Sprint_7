@@ -54,6 +54,29 @@ public class LoginCourierTest {
         check.checkLoginUnSuccessfully(loginResponse);
     }
 
+    @Test
+    @DisplayName("login courier without password")
+    @Description("negative test")
+    public void loginCourierWithoutPassword() {
+        CourierCredentials creds = CourierCredentials.from(courier);
+        creds.setPassword(null);
+
+        ValidatableResponse loginResponse = courierProperties.loginCourier(creds);
+        check.checkLoginUnSuccessfully(loginResponse);
+    }
+
+
+    @Test
+    @DisplayName("login courier with wrong password")
+    @Description("negative test")
+    public void loginCourierWrongPassword() {
+        CourierCredentials creds = CourierCredentials.from(courier);
+        creds.setPassword(RandomStringUtils.randomAlphabetic(8, 16));
+
+        ValidatableResponse loginResponse = courierProperties.loginCourier(creds);
+        check.checkLoginNotFound(loginResponse);
+    }
+
     @After
     @DisplayName("delete courier after test")
     @Description("clear data")
